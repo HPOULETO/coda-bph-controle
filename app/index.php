@@ -10,28 +10,23 @@ $allumettes = str_repeat('|', $remaining); //  Pour afficher les allumettes au d
 
 $take = (int)$_POST['take'];
 $takePhp = rand(1, 3); // Valeur aléatoire en 1 et 3 pour PhP
-if ($take > 3 || $takePhp > 3) {
-    if ($take > 3) {
-        $take = 3;
-        $takePhp = 3;
-    }
+if ($take > 3 ) {
+    $take = 3;
 }
-if ($take < 1 || $takePhp < 1 ) {
-    if ($take < 1) {
-        $take = 1;
-        $takePhp = 1;
-    }
+if ($take < 1) {
+    $take = 1;
 }
-$remaining -= $take;
-$remaining -= $takePhp;
-$allumettes = str_repeat('|', $remaining); // Sert à mettre à jour le nombre d'allumettes dans le str
+if ($takePhp > 3 ) {
+    $takePhp = 3;
+}
+if ($takePhp < 1) {
+    $takePhp = 1;
+}
 
-if ($remaining <= 0) {
-    $remaining = 0;
-}
+$takeAndPhp = $take + $takePhp;
+$remaining -= $takeAndPhp;
 $remaining -= $take;
 $remaining -= $takePhp;
-$take = 0;
 $allumettes = str_repeat('|', $remaining); // Sert à mettre à jour le nombre d'allumettes dans le str
 
 
@@ -48,10 +43,9 @@ echo <<<HTML
 <p>Php a retiré $takePhp</p>
 
 
-<form method="post">
+<form action="index.php" method="post">
   <label for="nb">Nombre d'allumettes que vous voulez retirer :</label>
-  <input type="number" id="take" name="take" />
-  <input type="hidden" name="remaining" value="$remaining">
+  <input type="number" id="take" name="take" value="1" />
   <button type="submit">Retirer</button>
 </form>
 
