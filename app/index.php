@@ -46,6 +46,7 @@ echo <<<HTML
 <form action="index.php" method="post">
   <label for="nb">Nombre d'allumettes que vous voulez retirer :</label>
   <input type="number" id="take" name="take" value="1" />
+  <input type="hidden" name="remaining" value="$remaining">
   <button type="submit">Retirer</button>
 </form>
 
